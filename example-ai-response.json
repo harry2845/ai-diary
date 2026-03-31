@@ -1,0 +1,193 @@
+{
+  "theme": "travel",
+  "background": {
+    "type": "gradient",
+    "colors": ["#87CEEB", "#E0F6FF"],
+    "direction": "135deg"
+  },
+  "pages": [
+    {
+      "pageIndex": 0,
+      "photoLayouts": [
+        {
+          "photoId": 1,
+          "x": 100,
+          "y": 60,
+          "width": 320,
+          "height": 240,
+          "rotation": -8
+        },
+        {
+          "photoId": 2,
+          "x": 500,
+          "y": 180,
+          "width": 300,
+          "height": 225,
+          "rotation": 12
+        },
+        {
+          "photoId": 3,
+          "x": 180,
+          "y": 380,
+          "width": 280,
+          "height": 210,
+          "rotation": -5
+        }
+      ],
+      "decorations": [
+        {
+          "content": "✈️",
+          "x": 450,
+          "y": 30,
+          "rotation": 25,
+          "opacity": 0.7,
+          "scale": 1.3
+        },
+        {
+          "content": "🌟",
+          "x": 880,
+          "y": 100,
+          "rotation": -15,
+          "opacity": 0.6,
+          "scale": 0.8
+        },
+        {
+          "content": "🗺️",
+          "x": 50,
+          "y": 200,
+          "rotation": -20,
+          "opacity": 0.8,
+          "scale": 1.1
+        },
+        {
+          "content": "📍",
+          "x": 950,
+          "y": 380,
+          "rotation": 10,
+          "opacity": 0.7,
+          "scale": 0.9
+        },
+        {
+          "content": "🌊",
+          "x": 750,
+          "y": 520,
+          "rotation": -8,
+          "opacity": 0.6,
+          "scale": 1.0
+        },
+        {
+          "content": "🌺",
+          "x": 30,
+          "y": 550,
+          "rotation": 30,
+          "opacity": 0.8,
+          "scale": 1.2
+        },
+        {
+          "content": "☀️",
+          "x": 900,
+          "y": 50,
+          "rotation": 0,
+          "opacity": 0.7,
+          "scale": 0.8
+        },
+        {
+          "content": "🎒",
+          "x": 480,
+          "y": 120,
+          "rotation": -12,
+          "opacity": 0.6,
+          "scale": 0.9
+        },
+        {
+          "content": "◆",
+          "x": 150,
+          "y": 30,
+          "rotation": 45,
+          "opacity": 0.4,
+          "scale": 0.6
+        },
+        {
+          "content": "●",
+          "x": 800,
+          "y": 200,
+          "rotation": 0,
+          "opacity": 0.5,
+          "scale": 0.7
+        },
+        {
+          "content": "─",
+          "x": 600,
+          "y": 400,
+          "rotation": 30,
+          "opacity": 0.3,
+          "scale": 2.0
+        },
+        {
+          "content": "🌍",
+          "x": 700,
+          "y": 350,
+          "rotation": -25,
+          "opacity": 0.5,
+          "scale": 0.8
+        }
+      ],
+      "textElements": [
+        {
+          "content": "今天的旅程让人难忘\n山海之间的美景让人沉醉\n每一刻都值得珍藏在心里",
+          "x": 850,
+          "y": 80,
+          "rotation": -2,
+          "fontSize": "16px",
+          "color": "#2c3e50",
+          "fontFamily": "Comic Sans MS, cursive"
+        },
+        {
+          "content": "记录下这美好的时光\n风和日丽的午后时分\n心情格外舒畅愉悦",
+          "x": 50,
+          "y": 120,
+          "rotation": 3,
+          "fontSize": "14px",
+          "color": "#666",
+          "fontFamily": "Comic Sans MS, cursive"
+        },
+        {
+          "content": "大自然的鬼斧神工\n让人叹为观止啊\n这就是生活的美好瞬间",
+          "x": 850,
+          "y": 450,
+          "rotation": -1,
+          "fontSize": "15px",
+          "color": "#4a5568",
+          "fontFamily": "Comic Sans MS, cursive"
+        },
+        {
+          "content": "旅行的意义就在于此\n发现世界的美丽角落\n感受生命的精彩时刻 ✨",
+          "x": 50,
+          "y": 350,
+          "rotation": 2,
+          "fontSize": "13px",
+          "color": "#718096",
+          "fontFamily": "Comic Sans MS, cursive"
+        },
+        {
+          "content": "阳光洒在脸上的感觉\n温暖而又惬意舒适\n这样的日子真美好",
+          "x": 550,
+          "y": 30,
+          "rotation": -3,
+          "fontSize": "14px",
+          "color": "#8b4513",
+          "fontFamily": "Comic Sans MS, cursive"
+        },
+        {
+          "content": "与朋友一起的时光\n总是那么珍贵难忘\n友谊万岁！💖",
+          "x": 600,
+          "y": 320,
+          "rotation": 1,
+          "fontSize": "15px",
+          "color": "#4682b4",
+          "fontFamily": "Comic Sans MS, cursive"
+        }
+      ]
+    }
+  ]
+}

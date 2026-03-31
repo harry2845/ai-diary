@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="app.title">AI Photo Journal Creator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <select id="languageSelect" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="zh-CN">简体中文</option>
+            </select>
+        </div>
+        
+        <!-- Header -->
+        <header class="header">
+            <h1 data-i18n="app.title">AI Photo Journal Creator</h1>
+            <p data-i18n="app.subtitle">Upload photos and let AI create beautiful journals for you</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📸</div>
+                    <h3 data-i18n="upload.select_photos">Select Your Photos</h3>
+                    <p data-i18n="upload.drag_drop">Drag photos here or click to select</p>
+                    <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                    <button class="upload-btn" id="uploadBtn" data-i18n="upload.select_button">
+                        Select Photos
+                    </button>
+                </div>
+                
+                <!-- Selected Photos Preview -->
+                <div class="photos-preview" id="photosPreview">
+                    <h4 data-i18n="upload.selected_photos">Selected Photos:</h4>
+                    <div class="photos-grid" id="photosGrid"></div>
+                    <button class="generate-btn" id="generateBtn" onclick="generateJournal()" data-i18n="upload.generate_journal">
+                        🪄 Generate Journal
+                    </button>
+                </div>
+            </section>
+
+            <!-- Journal Workspace -->
+            <section class="workspace-section" id="workspaceSection" style="display: none;">
+                <div class="workspace-header">
+                    <h3 data-i18n="workspace.title">Journal Editor</h3>
+                    <div class="workspace-controls">
+                        <button class="control-btn" onclick="addNewPage()" data-i18n="workspace.add_page">➕ Add Page</button>
+                        <button class="control-btn" onclick="savePage()" data-i18n="workspace.save_page">💾 Save Current Page</button>
+                        <button class="control-btn" onclick="exportJournal()" data-i18n="workspace.export_journal">📤 Export Journal</button>
+                        <button class="control-btn" onclick="resetApp()" data-i18n="workspace.restart">🔄 Restart</button>
+                        <button class="control-btn" onclick="togglePhotoLibrary()" data-i18n="workspace.photo_library">📷 Photo Library</button>
+                    </div>
+                </div>
+                
+                <!-- Page Navigation -->
+                <div class="page-navigation" id="pageNavigation">
+                    <button class="nav-btn" id="prevBtn" onclick="previousPage()" data-i18n="nav.previous">← Previous</button>
+                    <span class="page-info" id="pageInfo">Page 1 of 1</span>
+                    <button class="nav-btn" id="nextBtn" onclick="nextPage()" data-i18n="nav.next">Next →</button>
+                </div>
+                
+                <!-- Photo Library Panel -->
+                <div class="photo-library-panel" id="photoLibraryPanel" style="display: none;">
+                    <div class="photo-library-header">
+                        <h4 data-i18n="photo_library.title">📷 Photo Library</h4>
+                        <button class="close-btn" onclick="togglePhotoLibrary()">×</button>
+                    </div>
+                    <div class="photo-library-grid" id="photoLibraryGrid">
+                        <!-- Photos will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Toolbar -->
+                <div class="toolbar" id="toolbar">
+                    <div class="tool-section">
+                        <h5 data-i18n="toolbar.text_tools">📝 Text Tools</h5>
+                        <button class="tool-btn" onclick="addTextElement()" data-i18n="toolbar.add_text">➕ Add Text</button>
+                        <input type="color" id="textColorPicker" value="#333333" data-i18n-title="toolbar.text_color">
+                        <select id="fontSizeSelect" onchange="updateSelectedTextStyle()">
+                            <option value="12px" data-i18n="toolbar.font_size.small">Small</option>
+                            <option value="16px" selected data-i18n="toolbar.font_size.medium">Medium</option>
+                            <option value="20px" data-i18n="toolbar.font_size.large">Large</option>
+                            <option value="24px" data-i18n="toolbar.font_size.xlarge">Extra Large</option>
+                        </select>
+                    </div>
+                    
+                    <div class="tool-section">
+                        <h5 data-i18n="toolbar.decoration_tools">🎨 Decorations</h5>
+                        <div class="decoration-palette" id="decorationPalette">
+                            <button class="decoration-btn" onclick="addDecoration('⭐')">⭐</button>
+                            <button class="decoration-btn" onclick="addDecoration('💖')">💖</button>
+                            <button class="decoration-btn" onclick="addDecoration('🌸')">🌸</button>
+                            <button class="decoration-btn" onclick="addDecoration('🦋')">🦋</button>
+                            <button class="decoration-btn" onclick="addDecoration('🌈')">🌈</button>
+                            <button class="decoration-btn" onclick="addDecoration('💫')">💫</button>
+                            <button class="decoration-btn" onclick="addDecoration('✨')">✨</button>
+                            <button class="decoration-btn" onclick="addDecoration('🎈')">🎈</button>
+                            <button class="decoration-btn" onclick="addDecoration('🎀')">🎀</button>
+                            <button class="decoration-btn" onclick="addDecoration('🌻')">🌻</button>
+                            <button class="decoration-btn" onclick="addDecoration('🍃')">🍃</button>
+                            <button class="decoration-btn" onclick="addDecoration('☀️')">☀️</button>
+                            <button class="decoration-btn" onclick="addDecoration('🌙')">🌙</button>
+                            <button class="decoration-btn" onclick="addDecoration('⚡')">⚡</button>
+                            <button class="decoration-btn" onclick="addDecoration('🔥')">🔥</button>
+                            <button class="decoration-btn" onclick="addDecoration('💎')">💎</button>
+                        </div>
+                    </div>
+                    
+                    <div class="tool-section">
+                        <h5 data-i18n="toolbar.brush_tools">🖌️ Brush Tools</h5>
+                        <button class="tool-btn" id="brushBtn" onclick="toggleBrushMode()" data-i18n="toolbar.brush">🖌️ Brush</button>
+                        <input type="color" id="brushColorPicker" value="#ff6b6b" data-i18n-title="toolbar.brush_color">
+                        <input type="range" id="brushSizeSlider" min="2" max="20" value="5" data-i18n-title="toolbar.brush_size">
+                        <button class="tool-btn" onclick="clearDrawing()" data-i18n="toolbar.clear_drawing">🗑️ Clear Drawing</button>
+                    </div>
+                </div>
+
+                <!-- Canvas Area -->
+                <div class="canvas-container">
+                    <canvas class="drawing-canvas" id="drawingCanvas"></canvas>
+                    <div class="canvas" id="canvas">
+                        <!-- Dynamic content will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Element Controls -->
+                <div class="element-controls" id="elementControls" style="display: none;">
+                    <h4 data-i18n="controls.title">Element Controls</h4>
+                    <div class="control-group">
+                        <button class="control-btn small" onclick="rotateElement(-15)" data-i18n="controls.rotate_left">↺ Rotate Left</button>
+                        <button class="control-btn small" onclick="rotateElement(15)" data-i18n="controls.rotate_right">↻ Rotate Right</button>
+                        <button class="control-btn small" onclick="deleteElement()" data-i18n="controls.delete">🗑️ Delete</button>
+                    </div>
+                    <div class="control-group">
+                        <label><span data-i18n="controls.opacity">Opacity:</span> <input type="range" id="opacitySlider" min="0" max="100" value="100" onchange="updateOpacity(this.value)"></label>
+                    </div>
+                    <div class="control-group">
+                        <label><span data-i18n="controls.size">Size:</span> <input type="range" id="scaleSlider" min="50" max="200" value="100" onchange="updateScale(this.value)"></label>
+                    </div>
+                    <!-- Photo-specific controls -->
+                    <div class="control-group" id="photoControls" style="display: none;">
+                        <label><span data-i18n="controls.photo_scale">Photo Scale:</span> <input type="range" id="photoScaleSlider" min="50" max="300" value="100" onchange="updatePhotoScale(this.value)"> <span id="photoScaleValue">100%</span></label>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p data-i18n="loading.generating">AI is creating your journal...</p>
+                <p class="loading-tip" data-i18n="loading.tip">This may take a few seconds</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="i18n.js"></script>
+    <script src="config.js"></script>
+    <script src="ai-service.js"></script>
+    <script src="demo-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
